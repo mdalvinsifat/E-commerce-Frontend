@@ -1,0 +1,15 @@
+.bg-images{
+    background-image: url("/src/Layout/login.jpg");
+    width: 100%;
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-register{
+     background-image: url("/src/Layout/register.avif");
+    width: 100%;
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+}
