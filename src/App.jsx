@@ -16,6 +16,7 @@ import SeeOrder from "./admin/Order/SeeOrder"
 import AdminNav from "./admin/AdminNav"
 import "./App.css"
 import ProductDetelis from "./components/ProductDetelis/ProductDetelis"
+import CartOrderDetelis from "./components/Home/CartOrderDetelis"
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
     <Route path="/register" element={<Register/>}></Route>
     <Route path="/saller" element={<BecomeSeller/>}></Route>
     <Route path="/support" element={<HelpAndSupport/>}></Route>
+    <Route path="/order-detelis" element={<CartOrderDetelis/>}></Route>
 
 
 

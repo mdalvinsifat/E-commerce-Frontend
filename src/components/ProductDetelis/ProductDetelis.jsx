@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Layout from '../../Layout/Layout';
 import { useDispatch, useSelector } from 'react-redux';
 import { decress, incress } from '../../redux/CounterSlice';
+import { addtoCart } from '../../redux/CartSlice';
 
 const ProductDetelis = () => {
 
@@ -12,6 +13,7 @@ const ProductDetelis = () => {
 
     const dispatch = useDispatch()
     const count = useSelector( state => state.count.value)
+
 
     const fetchApi = async() =>{
         try {
@@ -30,10 +32,10 @@ const ProductDetelis = () => {
 fetchApi()
     },[])
   
-    const {image , newPrice ,oldPrice , sku, quantity, descriptions ,category, brand, title} = product
+    const {image ,   newPrice ,oldPrice , sku, quantity, descriptions ,category, brand, title} = product
     
 
-    var raisa = newPrice * count
+    var totalPrice = newPrice * count
     return (
         <Layout>
          
@@ -51,7 +53,7 @@ fetchApi()
 <h1 className='text-2xl text-blue-700 mt-5'> Stock :  {quantity}</h1>
 <p className='text-2xl text-blue-700 mt-5'> Brand :  {brand}</p>
 
-<p className='text-orange-500  text-3xl  font-bold mt-5'>  New Price : ৳ {raisa}</p>
+<p className='text-orange-500  text-3xl  font-bold mt-5'>  New Price : ৳ {totalPrice}</p>
 
 <p className='mt-3 text-2xl font-bold'>Old Price :  ৳   <del>  {oldPrice}</del> </p>
 
@@ -66,7 +68,18 @@ fetchApi()
 <div className='flex gap-20 '>
     
 <button className='bg-sky-600 w-70 py-2 mt-5 text-white text-xl font-bold '> Buy Now </button>
-<button className='bg-orange-600 w-70 p-2 mt-5 text-white text-xl font-bold '> Add To Cart </button>
+<button className='bg-orange-600 w-70 p-2 mt-5 text-white text-xl font-bold ' onClick={() => dispatch(addtoCart({
+    id :  product.id, 
+    title , 
+    image , 
+    quantity , 
+    newPrice, 
+    totalPrice, 
+    oldPrice, 
+    sku, 
+    category,
+
+}))} > Add To Cart </button>
 </div>
 
 <p className='w-200 mt-5'> {descriptions }</p>

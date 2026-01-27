@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { LuShoppingBasket } from "react-icons/lu";
  import { IoSearchOutline } from "react-icons/io5";
 import { CiShoppingCart } from "react-icons/ci";
+import { useSelector } from 'react-redux';
 
 const Navber = () => {
 
-
+const cart = useSelector(state => state.cart.items)
     return (
         <div>
 
@@ -44,10 +45,16 @@ const Navber = () => {
 
 
 
+<Link to="/order-detelis">
 
-            <div className='text-5xl text-white font-bold'>
+
+            <div className='text-5xl text-white font-bold flex'>
 <CiShoppingCart />
+
+<p className='text-sm '>{cart.length}</p>
             </div>
+            
+            </Link>
 
 
 
